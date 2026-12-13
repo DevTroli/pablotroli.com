@@ -1,86 +1,59 @@
 # pablotroli.com
 
-> Hub pessoal — ponto central da minha presença online.
+> Portfólio pessoal de **Pablo Troli** — Produto Digital, Agilidade e base prática em Engenharia de Software.
 
-[![Live](https://img.shields.io/badge/live-pablotroli.com-39ff14?style=flat-square&labelColor=0a0c0a)](https://pablotroli.com)
-[![Blog](https://img.shields.io/badge/blog-blog.pablotroli.com-ffb700?style=flat-square&labelColor=0a0c0a)](https://blog.pablotroli.com)
+[![Live](https://img.shields.io/badge/live-pablotroli.com-1b4d3e?style=flat-square)](https://pablotroli.com)
+[![Blog](https://img.shields.io/badge/blog-blog.pablotroli.com-161c24?style=flat-square)](https://blog.pablotroli.com)
 
 ---
 
 ## Sobre
 
-`pablotroli.com` é um hub que centraliza tudo que faço na internet — blog, projetos do GitHub, redes sociais e CV — num lugar só, com uma identidade visual terminal/hacker que me representa.
+`pablotroli.com` centraliza minha apresentação profissional voltada a **Produto Digital dentro de TI**: quem sou, minhas habilidades conectadas a evidências reais, cases alinhados ao currículo, escrita recente do [Troli's Mind](https://blog.pablotroli.com) e download do currículo atualizado em PDF.
 
-Construído sem frameworks, sem dependências, apenas Três arquivos
+Construído em **HTML, CSS e JavaScript puros**, sem frameworks e sem dependências de build.
 
 ---
 
-## Stack
+## Stack e Infraestrutura
 
-- **HTML + CSS + JS puro** — sem frameworks
-- **Fonts:** JetBrains Mono + Share Tech Mono (Google Fonts)
-- **Hospedagem:** GitHub Pages
-- **Domínio:** pablotroli.com via Cloudflare
-- **Analytics:** Cloudflare Web Analytics
+- **Frontend:** HTML semântico + CSS (design system editorial com tema claro/escuro) + JS puro
+- **Tipografia:** Newsreader + Inter (Google Fonts)
+- **Integração com blog:** consumo do feed RSS (`https://blog.pablotroli.com/index.xml`) com renderização segura via DOM e fallback estático
+- **Hospedagem:** Vercel (`vercel.json` com headers de segurança e redirect `www → apex`)
+- **Domínio e Analytics:** Cloudflare
 
 ---
 
 ## Estrutura
 
-```
+```text
 pablotroli.com/
-├── index.html          ← estrutura e semântica
-├── style.css           ← identidade visual completa
-├── main.js             ← clock, RSS feed, terminal, easter eggs
-├── CV_PabloTroli.pdf   ← currículo disponível para download
-├── og-image.png        ← imagem Open Graph
-├── favicon.png         ← favicon
-├── sitemap.xml         ← sitemap para indexação
-├── robots.txt          ← instruções para crawlers
-└── CNAME               ← domínio customizado GitHub Pages
+├── index.html          # Estrutura semântica (perfil, habilidades, cases, escrita, contato)
+├── style.css           # Design system editorial claro/escuro e responsividade
+├── main.js             # Toggle de tema, cópia de e-mail e integração RSS segura
+├── vercel.json         # Headers de segurança (CSP) e redirect www -> apex
+├── CV_PabloTroli.pdf   # Currículo atualizado (Produto Digital) em 1 página
+├── og-image.png        # Card Open Graph (1200x630)
+├── favicon.png         # Monograma PT
+├── sitemap.xml         # Sitemap
+└── robots.txt          # Diretrizes de indexação
 ```
 
 ---
 
-## Decisões de arquitetura
+## Migração para a Vercel (Checklist Rápido)
 
-| Decisão | Escolha | Motivo |
-|---|---|---|
-| Stack | HTML + CSS + JS puro | Durabilidade, zero dependências, deploy simples |
-| Hospedagem | GitHub Pages | Deploy via `git push`, gratuito, simples |
-| Domínio | Cloudflare | Registrar e DNS no mesmo lugar |
-| Blog | Subdomínio separado | Stack independente, sem acoplamento |
-| Dark mode | Não se aplica | Identidade terminal é sempre dark |
-| Next.js | Descartado | Overkill, ecossistema instável |
-| C# / Java | Descartado | Deploy complexo, dívida técnica alta |
-
----
-
-## Versões
-
-### v1 — identidade e estrutura
-- Hub com seções: blog, projetos, links sociais
-- Identidade visual terminal — verde neon `#39ff14`, âmbar `#ffb700`
-- Efeito CRT com scanlines, vignette e noise texture em CSS puro
-- Efeito de digitação na tagline sem JavaScript
-- Clock em tempo real na status bar
-- Easter egg: Konami Code (↑↑↓↓←→←→BA)
-- Navegação por teclado estilo Vim (hjkl)
-
-### v2 — conteúdo e descoberta
-- RSS feed dos posts recentes do blog via `fetch()` + `DOMParser`
-- CV disponível para download direto
-- SEO completo — meta tags, Open Graph, Twitter Card, canonical URL
-- Sitemap e robots.txt
-- Favicon customizado
-- Analytics via Cloudflare Web Analytics
-- Terminal interativo — abre com `Alt+T`, comandos: `help`, `whoami`, `cat bio.txt`, `neofetch`, `ls`, `sudo rm -rf /`, `clear`, `exit`
+1. Importar `DevTroli/pablotroli.com` na **Vercel** (Framework Preset: `Other`, Build Command: vazio, Output Directory: `.`).
+2. Em **Settings → Domains**, adicionar `pablotroli.com` (primário) e `www.pablotroli.com`.
+3. No **Cloudflare DNS**, atualizar o registro de `pablotroli.com` e `www` conforme os valores fornecidos pela Vercel (`76.76.21.21` / `cname.vercel-dns.com`).
+4. Após validar o deploy em `https://pablotroli.com`, desativar o GitHub Pages antigo nas configurações do repositório (e remover `CNAME` se desejar).
 
 ---
 
 ## Links
 
-- **Live:** https://pablotroli.com
+- **Portfólio:** https://pablotroli.com
 - **Blog:** https://blog.pablotroli.com
-- **Repositório:** https://github.com/DevTroli/pablotroli.com
-- **Post sobre o projeto:** https://blog.pablotroli.com/posts/2026/03/hub-pablotroli/
+- **LinkedIn:** https://www.linkedin.com/in/pablotroli/
+- **Contato:** contato@pablotroli.com
